@@ -322,7 +322,7 @@
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
       </div>
       <div class="row2">
-        <label><span class="lb">Phone <span class="opt">optional</span></span><input name="Phone" type="tel" autocomplete="tel"></label>
+        <label><span class="lb">Phone <span class="opt" id="phone-opt">optional</span></span><input name="Phone" id="phone" type="tel" autocomplete="tel"></label>
         <label>Town and state<input name="Town and state" type="text" autocomplete="address-level2" required></label>
       </div>
     </fieldset>
@@ -419,6 +419,8 @@
 
     <label class="consent"><input type="checkbox" name="Email updates" value="Yes" checked><span>Send me the weekly Wicked Heart email. Unsubscribe anytime.</span></label>
 
+    <label class="consent"><input type="checkbox" name="Text updates" id="text-ok" value="Yes"><span>Text me Wicked Heart updates at the phone number above. Optional. Message and data rates may apply. Reply STOP anytime to opt out.</span></label>
+
     <p class="form-note">Submitting a form doesn't commit you to anything. We'll never share your information.</p>
     <button class="btn btn-mag" type="submit">Submit interest form</button>
     <p class="form-status" role="status" aria-live="polite"></p>
@@ -449,6 +451,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=13"></script>
+<script src="main.js?v=14"></script>
 </body>
 </html>

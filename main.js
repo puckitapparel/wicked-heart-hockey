@@ -83,15 +83,27 @@ function mhrRule() {
 lvl.addEventListener('change', mhrRule);
 mhr.addEventListener('input', mhrRule);
 form.querySelectorAll('input[type=checkbox][name="Interested in"]').forEach(c => c.addEventListener('change', mhrRule));
+// text updates need a phone number
+const textOk = document.getElementById('text-ok');
+const phone = document.getElementById('phone');
+const phoneOpt = document.getElementById('phone-opt');
+function phoneRule() {
+  phone.required = textOk.checked;
+  phoneOpt.textContent = textOk.checked ? 'needed for text updates' : 'optional';
+  phone.setCustomValidity(textOk.checked && phone.value.replace(/\D/g, '').length < 10 ? 'Please add a phone number for text updates' : '');
+}
+textOk.addEventListener('change', phoneRule);
+phone.addEventListener('input', phoneRule);
 const status = form.querySelector('.form-status');
 const btn = form.querySelector('button[type="submit"]');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   status.className = 'form-status';
   mhrRule();
+  phoneRule();
   if (!form.checkValidity()) {
-    const bad = form.querySelector(':invalid');
-    status.textContent = bad === mhr ? 'Please paste your team link from myhockeyrankings.com, or leave it blank.' : 'Please fill in the required fields.';
+    const bad = form.querySelector('input:invalid, select:invalid, textarea:invalid');
+    status.textContent = bad === mhr ? 'Please paste your team link from myhockeyrankings.com, or leave it blank.' : bad === phone ? 'Please add your phone number, or uncheck text updates.' : 'Please fill in the required fields.';
     status.classList.add('err');
     if (bad) bad.focus();
     return;
@@ -112,6 +124,8 @@ form.addEventListener('submit', async (e) => {
       const tp = new URLSearchParams();
       for (const [k, v] of fd.entries()) if (k !== 'access_key' && typeof v === 'string') tp.set(k, v);
       if (!fd.has('Email updates')) tp.set('Email updates', 'No');
+      // the sheet has no text column, so record the answer in Notes
+      tp.set('Notes', [tp.get('Notes'), 'Text updates: ' + (fd.has('Text updates') ? 'Yes' : 'No')].filter(Boolean).join(' | '));
       fetch(TRACKER_URL, { method: 'POST', mode: 'no-cors', body: tp, keepalive: true }).catch(() => {});
     }
     const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
