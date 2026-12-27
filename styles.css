@@ -1,6 +1,6 @@
 :root{
-  --bg:#07090c; --ink:#ffffff; --soft:#c3ced6; --raise:#121a21;
-  --cyan:#22d3ee; --vio:#8b3dff; --lav:#b794ff; --line:#33434f;
+  --bg:#050608; --ink:#ffffff; --soft:#c9d0d6; --raise:#14171b;
+  --cyan:#22d3ee; --pink:#f01482; --stripes:linear-gradient(180deg,var(--pink) 0 45%,#050608 45% 60%,#fff 60% 100%); --line:#33434f;
   --display:"Anton", Impact, "Arial Narrow", sans-serif;
   --text:"Archivo", Arial, Helvetica, sans-serif;
   --m:clamp(16px, 2vw, 28px);
@@ -39,11 +39,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .hero{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-1}
 .hero-bg img{width:100%;height:100%;object-fit:cover}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.7) 0,rgba(7,9,12,.5) 60%,rgba(7,9,12,.15) 100%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,8,.66) 0,rgba(5,6,8,.42) 60%,rgba(5,6,8,.1) 100%)}
 .hero-field{padding:130px var(--m) 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .hero-kicker{font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.2vw,32px);line-height:1;margin-bottom:18px}
 .hero-title{color:#fff;font-size:clamp(80px,min(13.4vw,25vh),220px);line-height:1.02;display:flex;flex-direction:column}
-.hero-heart{color:var(--cyan)}
+.hero-heart{color:var(--cyan)} .hero-heart b{font-weight:400;color:var(--pink)}
+.hero-slash{position:absolute;right:-60px;bottom:0;width:min(62vw,1000px);z-index:-1;pointer-events:none}
 .phone-br{display:none}
 .hero-ages{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .ages{display:flex;align-items:center;gap:20px;padding:14px 24px;border-radius:10px;text-decoration:none;transition:transform .18s var(--ease)}
@@ -51,7 +52,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .ages span{font-weight:700;font-size:18px}
 .ages b{font-family:var(--display);font-weight:400;font-size:clamp(30px,2.8vw,42px);line-height:1}
 .ages-girls{background:var(--cyan);color:#07090c}
-.ages-boys{background:var(--vio);color:#fff}
+.ages-boys{background:#050608;color:var(--cyan)} .ages-boys span{color:#fff}
+.ages{border-bottom:6px solid var(--pink)}
 .hero-band{background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--m) 20px;position:relative;z-index:1}
 .hero-band .btn{position:relative;z-index:3}
 .hero-band p{max-width:46ch;font-size:20px;line-height:1.4}
@@ -64,7 +66,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;let
 .about-cols strong{font-weight:700}
 .about-cols p+p{margin-top:1em}
 mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hl-cyan{background:var(--cyan)} .hl-mag,.hl-grn,.hl-vio{background:#fff} .hl-gold{background:var(--cyan)}
+.hl-cyan{background:var(--cyan)} .hl-mag{background:var(--pink)} .hl-grn,.hl-gold,.hl-vio{background:#fff}
 .about-close{margin-top:1em;text-align:left!important;font-weight:700}
 .about-close a{text-decoration:none}
 .about-close a:hover mark{background:var(--ink)}
@@ -80,7 +82,8 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 .card h3{font-size:52px;max-width:200px}
 .card img{width:200px;aspect-ratio:4/3;object-fit:cover}
 .card p{font-size:17px;line-height:1.35;max-width:200px;font-weight:500}
-.c-cyan{background:var(--cyan)} .c-mag{background:#fff} .c-grn{background:var(--cyan)} .c-gold{background:#fff}
+.c-cyan{background:var(--cyan)} .c-mag,.c-gold{background:#fff} .c-grn{background:var(--cyan)}
+.card{border-top:12px solid var(--pink)}
 .card:nth-child(1){left:0;transform:rotate(-3deg)}
 .card:nth-child(2){left:250px;transform:rotate(2deg)}
 .card:nth-child(3){left:500px;transform:rotate(-2deg)}
@@ -96,17 +99,17 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 .verb{font-size:clamp(96px,17vw,300px);color:var(--ink);line-height:1}
 .verb-panel:nth-child(1) .verb{color:var(--cyan)}
 .verb-panel:nth-child(2) .verb{color:var(--ink)}
-.verb-panel:nth-child(3) .verb{color:var(--cyan)}
+.verb-panel:nth-child(3) .verb{color:var(--pink)}
 .verb-note{position:absolute;left:var(--m);bottom:var(--m);max-width:44ch;font-size:18px;background:rgba(7,9,12,.86);padding:18px 20px}
 
 /* programs */
-.programs{background:#fff;color:#07090c;padding:130px var(--m) 140px}
+.programs{background:var(--cyan);color:#050608;padding:130px var(--m) 140px}
 .programs-title{font-size:clamp(56px,8vw,128px)}
 .programs-lede{font-size:20px;margin-top:14px;max-width:40ch}
 .fit{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .fit-btn{font:700 17px var(--text);background:#000;color:var(--ink);border:0;min-height:52px;padding:0 20px;cursor:pointer;transition:transform .15s var(--ease), background-color .15s}
 .fit-btn:hover{transform:translateY(-2px)}
-.fit-btn[aria-pressed="true"]{background:var(--cyan);color:#000}
+.fit-btn[aria-pressed="true"]{background:var(--pink);color:#000}
 .fit-result{min-height:1.5em;margin-top:18px;font-size:18px;font-weight:700}
 .fit-result a{color:inherit}
 .lineup{margin-top:40px}
@@ -122,7 +125,7 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 .squad-name{font-weight:400;font-family:var(--display);text-transform:uppercase;font-size:clamp(48px,5vw,80px);line-height:1;color:var(--cyan)}
 .squad-copy{font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:46ch}
 .lineup.filtering [data-fits]:not(.match){opacity:.3}
-.lineup [data-fits].match{outline:4px solid var(--cyan);outline-offset:-4px}
+.lineup [data-fits].match{outline:6px solid var(--pink);outline-offset:-6px}
 
 /* faq */
 .faq .band{display:grid;grid-template-columns:5fr 1fr 6fr;padding:56px var(--m);background:var(--bg)}
@@ -232,7 +235,7 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 }
 
 /* status strip */
-.status{background:var(--cyan);color:#07090c;display:flex;align-items:center;gap:24px;padding:22px var(--m);flex-wrap:wrap}
+.status{border-top:8px solid var(--pink);background:var(--cyan);color:#050608;display:flex;align-items:center;gap:24px;padding:22px var(--m);flex-wrap:wrap}
 .status-tag{font-family:var(--display);text-transform:uppercase;font-size:28px;line-height:1;background:var(--bg);color:var(--cyan);padding:8px 12px}
 .status-copy{flex:1 1 420px;font-size:19px;font-weight:500;line-height:1.35}
 .status-link{font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
@@ -250,15 +253,15 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 .squad-copy a{color:var(--cyan);font-weight:700}
 
 /* heart squad */
-.hs{background:var(--bg);padding:130px var(--m) 140px;border-top:10px solid var(--cyan)}
-.hs-kicker{display:inline-block;background:var(--cyan);color:#07090c;font-weight:700;font-size:16px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.hs{background:var(--bg);padding:130px var(--m) 140px;position:relative}
+.hs-kicker{display:inline-block;background:var(--pink);color:#07090c;font-weight:700;font-size:16px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
 .hs-title{font-size:clamp(64px,10vw,170px);color:#fff;margin-top:20px}
 .hs-lede{font-size:clamp(20px,1.9vw,27px);line-height:1.35;max-width:52ch;margin-top:24px}
 .hs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
-.hs-card{background:var(--raise);padding:30px 28px;border-top:6px solid var(--cyan)}
+.hs-card{background:var(--raise);padding:30px 28px;border-top:6px solid var(--pink)}
 .hs-card h3{font-size:clamp(28px,2.4vw,38px);margin-bottom:14px;line-height:1}
 .hs-card p{font-size:17px;line-height:1.5;color:var(--soft)}
-.hs-ice{margin-top:14px;background:#fff;color:#07090c;padding:40px 36px;display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:12px 40px;align-items:start}
+.hs-ice{margin-top:14px;background:var(--cyan);color:#07090c;padding:40px 36px;display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:12px 40px;align-items:start}
 .hs-ice h3{font-size:clamp(36px,3.6vw,58px);line-height:.95;grid-row:span 2}
 .hs-ice p{font-size:clamp(18px,1.5vw,21px);line-height:1.45;font-weight:500}
 .hs-ask{font-weight:700!important}
@@ -334,12 +337,12 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 #season{scroll-margin-top:90px}
 
 /* shop */
-.shop{background:var(--bg);padding:130px var(--m) 140px;border-top:10px solid var(--cyan)}
+.shop{background:var(--bg);padding:130px var(--m) 140px;position:relative}
 .shop-kicker{display:inline-block;background:var(--cyan);color:#000;font-weight:700;font-size:16px;padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
 .shop-title{font-size:clamp(64px,10vw,170px);color:var(--cyan);margin-top:20px}
 .shop-lede{font-size:clamp(20px,1.9vw,27px);line-height:1.35;max-width:52ch;margin-top:24px}
 .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
-.shop-card{display:flex;flex-direction:column;background:var(--raise);text-decoration:none;border-top:6px solid var(--cyan);transition:transform .18s var(--ease)}
+.shop-card{display:flex;flex-direction:column;background:var(--raise);text-decoration:none;border-top:6px solid var(--pink);transition:transform .18s var(--ease)}
 .shop-card:hover{transform:translateY(-4px)}
 .shop-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
 .shop-card h3{font-size:clamp(24px,2vw,32px);line-height:1;padding:20px 20px 8px}
@@ -376,18 +379,19 @@ mark{color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoratio
 }
 
 /* Boys 2027 schedule */
-.sched-boys{padding-top:0;--boys:#8b3dff}
-.sched-boys .sched-kicker{background:var(--boys);color:#fff}
+.sched-boys{padding-top:0}
 .sched-boys .sched-grid{grid-template-columns:1fr}
 .sched-boys .sched-group{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,3vw,48px)}
 .sched-boys .sched-detail{display:flex;flex-direction:column;gap:22px}
-.sched-boys .sched-ages span,.sched-boys .sd{color:var(--lav)!important}
-.sched-cta-boys{background:var(--boys);color:#fff} .sched-cta-boys:hover{background:#9f5cff}
 @media (max-width:760px){.sched-boys .sched-group{grid-template-columns:1fr}}
 
 @media (min-width:761px) and (max-width:1000px){.brand span{display:none}.nav nav{gap:4px}.nav nav a{font-size:15px}}
-
-/* purple is reserved for the boys' teams */
-.level[data-fits="youth"] .lv{color:var(--lav)}
 .hs-ice a,.programs>.fit-result a,.foot a{color:#07090c}
 .status a{color:#07090c}
+
+/* uniform sleeve stripes */
+.foot{position:relative;padding-top:26px}
+.hs::before,.shop::before,.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:var(--stripes)}
+.sched-title,.about h2{line-height:1.06}
+@media (max-width:760px){.hero-slash{width:120vw;right:-40vw;opacity:.9}}
+.sched-cta-boys{background:var(--cyan)} .sched-cta-boys:hover{background:#67e8f9}
